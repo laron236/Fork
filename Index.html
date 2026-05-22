@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fork — Smart meal decisions, made easy</title>
+  <meta name="description" content="Fork is an AI meal decision assistant that helps you figure out what to eat based on what you like, what you already have, and your nutrition goals." />
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Page-specific: index only ── */
+    h1 {
+      margin-top: var(--space-5);
+      font-size: clamp(3.1rem, 5vw, 5.6rem);
+      max-width: 10ch;
+    }
+    .hero {
+      padding: clamp(3rem, 8vw, 6rem) 0 var(--space-20);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+    .hero-copy p {
+      max-width: 58ch;
+      margin: var(--space-5) 0 var(--space-6);
+      color: var(--color-text-muted);
+      font-size: var(--text-lg);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .hero-note {
+      margin-top: var(--space-4);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+    .hero-visual {
+      position: relative;
+      display: grid;
+      gap: var(--space-4);
+    }
+    .dashboard-card {
+      padding: var(--space-6);
+      display: grid;
+      gap: var(--space-5);
+    }
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .floating-card {
+      position: absolute;
+      right: -1rem;
+      bottom: 1.5rem;
+      width: min(240px, 55%);
+      padding: var(--space-4);
+      background: color-mix(in srgb, var(--color-surface) 92%, white 8%);
+    }
+    .problem-grid, .use-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+    .problem-card, .use-card {
+      padding: var(--space-6);
+    }
+    .problem-card h3, .use-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: var(--space-3);
+    }
+    .problem-card p, .use-card p { color: var(--color-text-muted); margin: 0; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+    .step {
+      position: relative;
+      padding: var(--space-6);
+    }
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      margin-bottom: var(--space-4);
+      border-radius: 50%;
+      background: var(--color-secondary-highlight);
+      color: var(--color-secondary);
+      font-weight: 700;
+      font-size: var(--text-sm);
+    }
+    .features-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-4);
+    }
+    .feature-lead, .feature-stack { display: grid; gap: var(--space-4); }
+    .feature-card { padding: var(--space-6); }
+    .feature-card h3 { font-size: 1.45rem; margin-bottom: var(--space-3); }
+    .feature-card p  { color: var(--color-text-muted); margin: 0; }
+    .feature-card.large {
+      min-height: 100%;
+      background: linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--color-primary) 14%, var(--color-surface)) 0%,
+        var(--color-surface) 70%
+      );
+    }
+    .preview-grid, .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+    .preview-shell {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 1.75rem;
+      padding: var(--space-5);
+      box-shadow: var(--shadow-md);
+    }
+    .preview-shell .dashboard-card { box-shadow: none; border-radius: 1.25rem; }
+    .sample-card { padding: var(--space-8); }
+    .about-card  { padding: var(--space-8); }
+    .sample-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin: var(--space-4) 0 var(--space-5);
+    }
+    .sample-card .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+    /* Index responsive overrides */
+    @media (max-width: 960px) {
+      .hero-grid, .preview-grid, .about-grid, .features-layout { grid-template-columns: 1fr; }
+      .steps, .problem-grid, .use-grid { grid-template-columns: 1fr 1fr; }
+      .floating-card { position: static; width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 2.2rem; }
+      .steps, .problem-grid, .use-grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(2.5rem, 12vw, 4rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement">
+    <div class="container">
+      <span>New: personalized suggestions based on ingredients and nutrition goals.</span>
+      <a href="how-it-works.html">Learn more</a>
+    </div>
+  </div>
+
+  <header id="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Fork home">
+        <svg class="brand-mark" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+          <path class="logo-path" d="M20 44V24M20 24L8 9M20 24V8M20 24L32 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Fork</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="meal.suggestions.html">Meals</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+        </button>
+        <a class="ghost-btn" href="about.html">Sign In</a>
+        <a class="btn" href="#cta">Try Fork</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal visible">
+          <span class="eyebrow">AI meal decision assistant</span>
+          <h1>Smart meal decisions, made easy.</h1>
+          <p>Fork helps you figure out what to eat based on what you like, what you already have, and the nutrition goals you want to stick to.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#cta">Try Fork</a>
+            <a class="ghost-btn" href="how-it-works.html">See how it works</a>
+          </div>
+          <div class="hero-note">Built around your preferences, ingredients, and goals — without overcomplicating dinner.</div>
+        </div>
+        <div class="hero-visual reveal visible">
+          <div class="dashboard-card">
+            <div class="dashboard-top">
+              <div>
+                <strong>Tonight's best match</strong>
+                <div style="color:var(--color-text-muted);font-size:var(--text-sm);">Based on your fridge, goals, and recent meals</div>
+              </div>
+              <span class="pill" style="background:var(--color-secondary-highlight);color:var(--color-secondary);border-color:transparent;">92% match</span>
+            </div>
+            <div class="pill-row">
+              <span class="pill">Chicken</span>
+              <span class="pill">Rice</span>
+              <span class="pill">Green beans</span>
+              <span class="pill">High protein</span>
+              <span class="pill">Low sugar</span>
+            </div>
+            <div class="recommendation">
+              <h3>Garlic chicken rice bowl</h3>
+              <p>Uses what you already have, fits your protein target, and keeps sugar low.</p>
+            </div>
+            <div class="stats-row">
+              <div class="stat"><strong>540</strong><span>Calories</span></div>
+              <div class="stat"><strong>39g</strong><span>Protein</span></div>
+              <div class="stat"><strong>9g</strong><span>Sugar</span></div>
+            </div>
+          </div>
+          <div class="floating-card">
+            <div style="font-weight:700;margin-bottom:0.35rem;">Why Fork picked it</div>
+            <div style="color:var(--color-text-muted);font-size:var(--text-sm);">You said quick dinners, chicken, rice bowls, and better weeknight choices.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">Preference-based picks</div>
+        <div class="trust-item">Ingredient-aware suggestions</div>
+        <div class="trust-item">Nutrition-conscious filters</div>
+        <div class="trust-item">Low-stress dinner planning</div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why it exists</span>
+          <h2>Deciding what to eat should not feel harder than making it.</h2>
+          <p>Fork is designed for the nights when you know what you like, know what is in the kitchen, and still do not know what makes the most sense to eat.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card card reveal">
+            <h3>You know what you like, but still cannot decide.</h3>
+            <p>Fork narrows the choices instead of giving you a giant list that makes the decision harder.</p>
+          </article>
+          <article class="problem-card card reveal">
+            <h3>You have ingredients, but no clear plan.</h3>
+            <p>Use what is already in your fridge, freezer, or pantry before defaulting to another takeout night.</p>
+          </article>
+          <article class="problem-card card reveal">
+            <h3>You want meals that fit your goals.</h3>
+            <p>Calories, sugar, protein, and prep time can all shape the recommendation without feeling like a diet app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>A simple flow that keeps the decision part easy.</h2>
+          <p>Fork works best when it learns your taste, checks what you already have, and returns a better choice with a clear reason behind it.</p>
+        </div>
+        <div class="steps">
+          <article class="step card reveal">
+            <span class="step-number">1</span>
+            <h3>Tell Fork what you like</h3>
+            <p>Set favorite foods, dislikes, and any eating preferences you want it to remember.</p>
+          </article>
+          <article class="step card reveal">
+            <span class="step-number">2</span>
+            <h3>Add what you have</h3>
+            <p>Drop in ingredients from your fridge, freezer, or pantry so suggestions stay realistic.</p>
+          </article>
+          <article class="step card reveal">
+            <span class="step-number">3</span>
+            <h3>Set your goals</h3>
+            <p>Use filters like calories, sugar, protein, prep time, or budget to shape the results.</p>
+          </article>
+          <article class="step card reveal">
+            <span class="step-number">4</span>
+            <h3>Get a smarter recommendation</h3>
+            <p>Fork gives you a meal idea, explains the fit, and lets you save or swap options fast.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Features</span>
+          <h2>Built for real weeknights, not just perfect meal plans.</h2>
+          <p>The best part of Fork is that it helps with the actual decision, not just recipe storage.</p>
+        </div>
+        <div class="features-layout">
+          <div class="feature-lead">
+            <article class="feature-card large card reveal">
+              <h3>Decide with what is already in your kitchen.</h3>
+              <p>Fork turns fridge, freezer, and pantry ingredients into practical meal suggestions so the app feels useful immediately.</p>
+            </article>
+          </div>
+          <div class="feature-stack">
+            <article class="feature-card card reveal">
+              <h3>Filter by nutrition and time.</h3>
+              <p>Refine results around calories, sugar, protein, and how much energy you actually have to cook.</p>
+            </article>
+            <article class="feature-card card reveal">
+              <h3>Save meals you would make again.</h3>
+              <p>Keep a personal collection of go-to meals so future decisions get easier, not repetitive.</p>
+            </article>
+            <article class="feature-card card reveal">
+              <h3>Learn from your choices.</h3>
+              <p>The more you save, rate, and skip, the smarter Fork becomes about your habits.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD PREVIEW -->
+    <section class="section" id="dashboard-preview">
+      <div class="container preview-grid">
+        <div class="preview-shell reveal">
+          <div class="dashboard-card">
+            <div class="dashboard-top">
+              <div>
+                <strong>Fork dashboard</strong>
+                <div style="color:var(--color-text-muted);font-size:var(--text-sm);">Today at a glance</div>
+              </div>
+              <span class="pill">Updated now</span>
+            </div>
+            <div class="stats-row">
+              <div class="stat"><strong>1</strong><span>Top pick</span></div>
+              <div class="stat"><strong>3</strong><span>Saved meals</span></div>
+              <div class="stat"><strong>620</strong><span>Calorie target</span></div>
+            </div>
+            <div class="recommendation">
+              <h3>Try turkey pasta tonight</h3>
+              <p>Quick, filling, and a strong fit for your saved preferences.</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Preview</span>
+          <h2>A meal assistant that thinks the way you do.</h2>
+          <p style="color:var(--color-text-muted);margin:var(--space-4) 0 var(--space-5);">Fork is meant to feel simple on the surface and smart underneath, so users always understand why a recommendation was made.</p>
+          <ul class="bullet-list">
+            <li><span>1</span><div>Works from your ingredients first, so the results stay realistic.</div></li>
+            <li><span>2</span><div>Uses nutrition filters without making the app feel clinical.</div></li>
+            <li><span>3</span><div>Keeps favorite meals easy to revisit on future busy nights.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAMPLE RECOMMENDATION -->
+    <section class="section">
+      <div class="container">
+        <div class="sample-card card reveal">
+          <span class="eyebrow">Example recommendation</span>
+          <h2 style="margin-top:var(--space-4);">Garlic chicken rice bowl</h2>
+          <p style="color:var(--color-text-muted);margin-top:var(--space-3);max-width:52ch;">Fork suggested this because you have chicken, rice, and vegetables on hand, and you wanted something high in protein with lower sugar.</p>
+          <div class="sample-meta">
+            <span class="pill">540 calories</span>
+            <span class="pill">39g protein</span>
+            <span class="pill">9g sugar</span>
+            <span class="pill">25 min</span>
+          </div>
+          <p style="margin-bottom:var(--space-5);color:var(--color-text-muted);">Why Fork picked it: uses what you already have, matches your goals, and fits a quick weeknight meal.</p>
+          <div class="actions sample-card-actions">
+            <a class="btn" href="#cta">Save meal</a>
+            <a class="ghost-btn" href="#features">Swap option</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Use cases</span>
+          <h2>Helpful in different kinds of dinner situations.</h2>
+          <p>Fork should feel useful whether the goal is speed, healthier choices, or just less guesswork after a long day.</p>
+        </div>
+        <div class="use-grid">
+          <article class="use-card card reveal">
+            <h3>Busy weeknight</h3>
+            <p>You need dinner fast and want to work from what is already sitting in the fridge.</p>
+          </article>
+          <article class="use-card card reveal">
+            <h3>Health-focused choice</h3>
+            <p>You want a better fit for calorie, sugar, or protein goals without doing extra math yourself.</p>
+          </article>
+          <article class="use-card card reveal">
+            <h3>Repeatable routine</h3>
+            <p>You want to save meals that worked before and come back to them when deciding again later.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="section" id="cta">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Stop guessing. Start eating smarter.</h2>
+            <p>Try Fork and turn your ingredients, preferences, and goals into a better dinner decision.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn" href="#top" style="background:#fff8f3;color:var(--color-primary);">Try Fork</a>
+            <a class="ghost-btn" href="how-it-works.html" style="border-color:rgba(255,255,255,0.35);color:#fff9f4;">See how it works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SNIPPET -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-card card reveal">
+          <span class="eyebrow">About Fork</span>
+          <h2 style="margin-top:var(--space-4);">A calmer way to make food decisions.</h2>
+          <p style="margin-top:var(--space-4);">Fork is a frontend product concept built around one simple idea: meal decisions should feel clearer, faster, and more personal. It combines food preferences, ingredients on hand, and nutrition-aware filters into one cleaner experience.</p>
+        </div>
+        <div class="reveal">
+          <ul class="bullet-list">
+            <li><span>1</span><div>Warm, modern branding inspired by food and product clarity.</div></li>
+            <li><span>2</span><div>A branching fork logo that represents both eating and decision-making.</div></li>
+            <li><span>3</span><div>A frontend-first project that can grow page by page over time.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:var(--space-3);">
+            <svg class="brand-mark" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <path d="M20 44V24M20 24L8 9M20 24V8M20 24L32 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Fork</span>
+          </div>
+          <p>Smart meal decisions, made easy.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="meal.suggestions.html">Meal Suggestions</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="#cta">Try Fork</a>
+          <a href="#top">Back to top</a>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <a href="https://github.com/laron236" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hello@forkapp.dev">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Fork. Frontend concept project.</span>
+        <span>Designed for clean, practical meal decisions.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Theme toggle ──
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const root = document.documentElement;
+    let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.setAttribute('data-theme', theme);
+
+    const renderThemeIcon = () => {
+      themeToggle.innerHTML = theme === 'dark'
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>';
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    renderThemeIcon();
+
+    themeToggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      renderThemeIcon();
+    });
+
+    // ── Sticky header border ──
+    const header = document.getElementById('site-header');
+    const handleScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.16 });
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
