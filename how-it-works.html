@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fork — How It Works</title>
+  <meta name="description" content="See how Fork helps users choose meals based on preferences, food allergies, ingredients, seasonings, and nutrition goals." />
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Page-specific: how-it-works only ── */
+    .hero {
+      padding: clamp(3rem, 8vw, 6rem) 0 var(--space-16);
+      text-align: center;
+    }
+    h1 {
+      margin-top: var(--space-5);
+      font-size: clamp(3rem, 5vw, 5rem);
+    }
+    .hero p {
+      max-width: 52rem;
+      margin: var(--space-5) auto 0;
+      color: var(--color-text-muted);
+      font-size: var(--text-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <header id="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Fork home">
+        <svg class="brand-mark" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+          <path d="M20 44V24M20 24L8 9M20 24V8M20 24L32 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Fork</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="how-it-works.html" class="active">How It Works</a>
+        <a href="index.html#features">Features</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+        </button>
+        <a class="ghost-btn" href="about.html">About Fork</a>
+        <a class="btn" href="index.html#cta">Try Fork</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">How it works</span>
+        <h1>Four steps to a smarter dinner decision.</h1>
+        <p>Fork is designed to feel fast and useful, not like a complicated setup flow. It learns what matters, works from what you already have, and gives you a clear recommendation with a reason behind it.</p>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="section">
+      <div class="container">
+
+        <!-- Step 1 -->
+        <div class="step-row reveal">
+          <div class="step-copy">
+            <span class="step-label">1</span>
+            <h2>Tell Fork what you like.</h2>
+            <p>Start with the foods, cuisines, and meal styles you enjoy, then add anything you avoid. Fork should also understand allergies so it can automatically keep unsafe suggestions out of the results.</p>
+            <ul>
+              <li>Favorite foods and cuisines</li>
+              <li>Foods you dislike or skip</li>
+              <li>Food allergies that should always be filtered out</li>
+            </ul>
+          </div>
+          <div class="step-visual">
+            <div class="card mock-card">
+              <div class="mock-header">
+                <strong>Preferences profile</strong>
+                <span class="chip good">Personalized</span>
+              </div>
+              <div class="panel-grid">
+                <div class="mini-panel">
+                  <strong>Likes</strong>
+                  <div class="chip-row">
+                    <span class="chip good">Chicken</span>
+                    <span class="chip good">Rice bowls</span>
+                    <span class="chip good">Pasta</span>
+                    <span class="chip good">Quesadillas</span>
+                  </div>
+                </div>
+                <div class="mini-panel">
+                  <strong>Dislikes</strong>
+                  <div class="chip-row">
+                    <span class="chip warn">Seafood</span>
+                    <span class="chip warn">Mushrooms</span>
+                  </div>
+                </div>
+              </div>
+              <div class="helper-note">
+                <strong style="display:block; margin-bottom:.35rem; color:var(--color-text);">Allergy filters</strong>
+                Gluten, dairy, nuts, shellfish, eggs, and soy can be added here so Fork always removes risky suggestions automatically.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-row reverse reveal">
+          <div class="step-copy">
+            <span class="step-label">2</span>
+            <h2>Add what you already have.</h2>
+            <p>Fork works best when it knows what is actually in your kitchen. That includes your fridge, freezer, pantry, and the seasonings that help turn basic ingredients into a real meal.</p>
+            <ul>
+              <li>Fridge, freezer, and pantry ingredients</li>
+              <li>Staples like oil, butter, broth, and sauces</li>
+              <li>Seasonings and spices that change what can be made</li>
+            </ul>
+          </div>
+          <div class="step-visual">
+            <div class="card mock-card">
+              <div class="mock-header">
+                <strong>Kitchen inventory</strong>
+                <span class="chip">Updated today</span>
+              </div>
+              <div class="panel-grid">
+                <div class="mini-panel">
+                  <strong>Fridge + freezer</strong>
+                  <div class="chip-row">
+                    <span class="chip">Chicken breast</span>
+                    <span class="chip">Ground turkey</span>
+                    <span class="chip">Green beans</span>
+                    <span class="chip">Corn</span>
+                  </div>
+                </div>
+                <div class="mini-panel">
+                  <strong>Pantry + seasonings</strong>
+                  <div class="chip-row">
+                    <span class="chip">Rice</span>
+                    <span class="chip">Pasta</span>
+                    <span class="chip">Garlic powder</span>
+                    <span class="chip">Paprika</span>
+                    <span class="chip">Salt</span>
+                    <span class="chip">Olive oil</span>
+                  </div>
+                </div>
+              </div>
+              <div class="helper-note">
+                <strong style="display:block; margin-bottom:.35rem; color:var(--color-text);">Tip</strong>
+                Do not forget seasonings. Garlic, olive oil, salt, pepper, sauces, and spices all count as ingredients and help Fork make more accurate suggestions.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-row reveal">
+          <div class="step-copy">
+            <span class="step-label">3</span>
+            <h2>Set your goals.</h2>
+            <p>Once Fork knows your preferences and ingredients, you can shape the recommendation around what matters that day — calories, sugar, protein, prep time, or even a simple budget-minded dinner.</p>
+            <ul>
+              <li>Calories, sugar, and protein filters</li>
+              <li>Prep time and energy level</li>
+              <li>Health goals without turning it into a strict diet app</li>
+            </ul>
+          </div>
+          <div class="step-visual">
+            <div class="card mock-card">
+              <div class="mock-header">
+                <strong>Goal filters</strong>
+                <span class="chip good">Balanced</span>
+              </div>
+              <div class="filter-list">
+                <div class="filter-bar">
+                  <strong>Calories</strong>
+                  <div style="color:var(--color-text-muted);">Under 650 per serving</div>
+                </div>
+                <div class="filter-bar">
+                  <strong>Sugar</strong>
+                  <div style="color:var(--color-text-muted);">Keep it lower than 12g</div>
+                </div>
+                <div class="filter-bar">
+                  <strong>Protein</strong>
+                  <div style="color:var(--color-text-muted);">Aim for 30g+</div>
+                </div>
+                <div class="filter-bar">
+                  <strong>Prep time</strong>
+                  <div style="color:var(--color-text-muted);">30 minutes or less</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-row reverse reveal" style="margin-bottom:0;">
+          <div class="step-copy">
+            <span class="step-label">4</span>
+            <h2>Get a recommendation with a reason behind it.</h2>
+            <p>Fork gives you a meal suggestion that fits your setup, then shows why it made that choice. That keeps the AI useful, transparent, and easier to trust.</p>
+            <ul>
+              <li>A best-match meal recommendation</li>
+              <li>A quick explanation of why it fits</li>
+              <li>Options to save, swap, or revisit later</li>
+            </ul>
+          </div>
+          <div class="step-visual">
+            <div class="card mock-card">
+              <div class="mock-header">
+                <strong>Tonight's recommendation</strong>
+                <span class="chip good">92% match</span>
+              </div>
+              <div class="result-card">
+                <h3>Garlic chicken rice bowl</h3>
+                <p style="color:var(--color-text-muted); margin-top:.35rem;">Uses chicken, rice, and vegetables already on hand while matching a high-protein, lower-sugar target.</p>
+              </div>
+              <div class="stats-row" style="margin-top:var(--space-4);">
+                <div class="stat"><strong>540</strong><span>Calories</span></div>
+                <div class="stat"><strong>39g</strong><span>Protein</span></div>
+                <div class="stat"><strong>9g</strong><span>Sugar</span></div>
+              </div>
+              <div class="helper-note">
+                <strong style="display:block; margin-bottom:.35rem; color:var(--color-text);">Why Fork picked it</strong>
+                You said quick dinners, chicken, rice bowls, and better weeknight nutrition — this option uses what you have and fits those goals.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Common questions</span>
+          <h2>Quick answers before someone tries it.</h2>
+          <p>A few natural questions users may have about how Fork works before they get started.</p>
+        </div>
+        <div class="faq-grid">
+          <article class="card faq-card reveal">
+            <h3>Do I need to fill out everything?</h3>
+            <p>No. Fork should still work with only a few preferences and ingredients, then get smarter as you add more detail over time.</p>
+          </article>
+          <article class="card faq-card reveal">
+            <h3>Do seasonings really count?</h3>
+            <p>Yes. Oil, garlic powder, paprika, sauces, salt, pepper, and similar staples matter because they change what meals are realistic.</p>
+          </article>
+          <article class="card faq-card reveal">
+            <h3>Can Fork account for allergies?</h3>
+            <p>Yes. Allergy inputs are treated as hard filters so Fork removes unsafe suggestions before showing recommendations.</p>
+          </article>
+          <article class="card faq-card reveal">
+            <h3>Is this only for strict nutrition tracking?</h3>
+            <p>No. It can help with calories and protein, but it is mainly meant to make everyday food decisions easier and more organized.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Ready to see Fork in action?</h2>
+            <p>Move from the setup flow to the full product experience and see how these decisions come together in one place.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn" href="index.html#cta" style="background:#fff8f3; color:var(--color-primary);">Try Fork</a>
+            <a class="ghost-btn" href="dashboard.html" style="border-color:rgba(255,255,255,.35); color:#fff9f4;">See dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="brand" style="margin-bottom:var(--space-3);">
+            <svg class="brand-mark" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <path d="M20 44V24M20 24L8 9M20 24V8M20 24L32 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Fork</span>
+          </div>
+          <p>Smart meal decisions, made easy.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="index.html#features">Features</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="index.html#cta">Try Fork</a>
+          <a href="index.html">Back to home</a>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <a href="https://github.com/laron236" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://laron236.github.io/01-prj-personal-site/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+          <a href="mailto:hello@forkapp.dev">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Fork. Frontend concept project.</span>
+        <span>Built page by page with a clean product focus.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const root = document.documentElement;
+    let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.setAttribute('data-theme', theme);
+
+    const renderThemeIcon = () => {
+      themeToggle.innerHTML = theme === 'dark'
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>';
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    renderThemeIcon();
+
+    themeToggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      renderThemeIcon();
+    });
+
+    const header = document.getElementById('site-header');
+    const handleScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

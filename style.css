@@ -479,3 +479,123 @@ footer {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/*How it works*/
+
+/* Step rows */
+.step-row {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  margin-bottom: var(--space-10);
+}
+.step-row.reverse { grid-template-columns: 1.05fr 0.95fr; }
+.step-row.reverse .step-copy   { order: 2; }
+.step-row.reverse .step-visual { order: 1; }
+
+.step-label {
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: var(--color-secondary-highlight);
+  color: var(--color-secondary);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+}
+.step-copy p {
+  color: var(--color-text-muted);
+  margin-top: var(--space-4);
+}
+.step-copy ul {
+  margin: var(--space-4) 0 0;
+  padding-left: 1.1rem;
+  color: var(--color-text-muted);
+}
+
+/* Mock cards (how-it-works UI mockups) */
+.mock-card {
+  padding: var(--space-6);
+}
+.mock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.chip.warn {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+  border-color: transparent;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.mini-panel {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+.mini-panel strong { display: block; margin-bottom: 0.35rem; }
+
+.helper-note {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-border));
+  color: var(--color-text-muted);
+}
+
+.filter-list { display: grid; gap: var(--space-3); }
+.filter-bar {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+
+.result-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary) 13%, var(--color-surface)) 0%,
+    color-mix(in srgb, var(--color-secondary) 10%, var(--color-surface)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-border));
+}
+
+/* FAQ */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.faq-card { padding: var(--space-6); }
+.faq-card p {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* How it works responsive additions */
+@media (max-width: 960px) {
+  .step-row,
+  .step-row.reverse,
+  .faq-grid { grid-template-columns: 1fr; }
+  .step-row.reverse .step-copy,
+  .step-row.reverse .step-visual { order: initial; }
+}
+@media (max-width: 640px) {
+  .panel-grid { grid-template-columns: 1fr; }
+  .mock-card, .faq-card { padding: var(--space-5); }
+}
