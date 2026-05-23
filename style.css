@@ -958,3 +958,142 @@ footer {
   .kpi-row     { grid-template-columns: 1fr 1fr; }
   .quick-grid  { grid-template-columns: 1fr; }
 }
+/* Meal Suggestions */
+
+/* ── Filter bar ── */
+.filter-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.filter-scroll {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+.filter-chip:hover { background: var(--color-surface-2); color: var(--color-text); }
+.filter-chip.active {
+  background: var(--color-primary-highlight);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+  color: var(--color-primary);
+}
+
+/* ── Suggestion cards grid ── */
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+.suggestion-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transition), transform var(--transition);
+  text-decoration: none;
+  color: inherit;
+}
+.suggestion-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.suggestion-card-thumb {
+  height: 10rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary) 16%, var(--color-surface-2)) 0%,
+    color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface-2)) 100%
+  );
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  flex-shrink: 0;
+}
+.suggestion-card-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-3);
+}
+.suggestion-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.suggestion-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.suggestion-card-stats {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-divider);
+  margin-top: auto;
+}
+.suggestion-card-stats span { display: flex; align-items: center; gap: 0.25rem; }
+.match-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary-highlight);
+  color: var(--color-secondary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+/* ── Top pick banner ── */
+.top-pick-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary) 14%, var(--color-surface)) 0%,
+    color-mix(in srgb, var(--color-secondary) 10%, var(--color-surface)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+.top-pick-banner h2 { font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -0.02em; }
+.top-pick-banner p  { color: var(--color-text-muted); margin-top: var(--space-2); }
+.top-pick-actions   { display: flex; gap: var(--space-3); flex-wrap: wrap; flex-shrink: 0; }
+
+/* Suggestions responsive */
+@media (max-width: 960px) {
+  .suggestions-grid { grid-template-columns: 1fr 1fr; }
+  .top-pick-banner  { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .suggestions-grid { grid-template-columns: 1fr; }
+}

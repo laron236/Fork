@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fork — Meal Suggestions</title>
+  <meta name="description" content="Browse and filter meal suggestions tailored to your ingredients, preferences, and nutrition goals." />
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="app-sidebar" aria-label="App navigation">
+    <a class="sidebar-brand" href="index.html" aria-label="Fork home">
+      <svg width="28" height="32" viewBox="0 0 40 48" fill="none" aria-hidden="true">
+        <path d="M20 44V24M20 24L8 9M20 24V8M20 24L32 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Fork
+    </a>
+    <span class="sidebar-section">Main</span>
+    <a class="sidebar-link" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="sidebar-link active" href="meal.suggestions.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+      Meal Suggestions
+    </a>
+    <a class="sidebar-link" href="saved-meals.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      Saved Meals
+    </a>
+    <span class="sidebar-section">Manage</span>
+    <a class="sidebar-link" href="my-ingredients.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      My Ingredients
+    </a>
+    <a class="sidebar-link" href="nutrition-tracker.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Nutrition Tracker
+    </a>
+    <span class="sidebar-section">Account</span>
+    <a class="sidebar-link" href="profile-preferences.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Profile & Preferences
+    </a>
+    <a class="sidebar-link" href="about.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      About
+    </a>
+    <div class="sidebar-bottom">
+      <div class="sidebar-avatar" role="link" tabindex="0" onclick="location.href='profile-preferences.html'">
+        <div class="avatar-circle">L</div>
+        <div class="avatar-info">
+          <strong>laron236</strong>
+          <span>View profile</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="app-main">
+
+    <div class="app-topbar">
+      <div style="display:flex; align-items:center; gap:var(--space-3);">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar" aria-expanded="false" aria-controls="app-sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-left">
+          <h1>Meal Suggestions</h1>
+          <p>Filtered to your ingredients, preferences, and goals.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <a class="ghost-btn" href="my-ingredients.html">Edit ingredients</a>
+      </div>
+    </div>
+
+    <div class="app-content">
+
+      <!-- Top pick -->
+      <div class="top-pick-banner reveal">
+        <div>
+          <span class="eyebrow">Best match today</span>
+          <h2 style="margin-top:var(--space-3);">Garlic chicken rice bowl</h2>
+          <p>Uses 5 ingredients already in your kitchen. Hits your protein target and keeps sugar under your daily limit.</p>
+          <div style="display:flex; gap:var(--space-2); flex-wrap:wrap; margin-top:var(--space-4);">
+            <span class="pill">540 cal</span>
+            <span class="pill">39g protein</span>
+            <span class="pill">9g sugar</span>
+            <span class="pill">25 min</span>
+          </div>
+        </div>
+        <div class="top-pick-actions">
+          <a class="btn" href="meal-detail.html">View recipe</a>
+          <button class="ghost-btn" onclick="this.textContent='Saved ✓'; this.disabled=true;">Save meal</button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-topbar reveal">
+        <div class="filter-scroll" role="group" aria-label="Filter suggestions">
+          <button class="filter-chip active" data-filter="all">All suggestions</button>
+          <button class="filter-chip" data-filter="quick">Quick (≤20 min)</button>
+          <button class="filter-chip" data-filter="highprotein">High protein</button>
+          <button class="filter-chip" data-filter="lowsugar">Low sugar</button>
+          <button class="filter-chip" data-filter="lowcal">Under 500 cal</button>
+          <button class="filter-chip" data-filter="usesfridge">Uses fridge items</button>
+        </div>
+        <span style="font-size:var(--text-sm); color:var(--color-text-muted); white-space:nowrap;">9 results</span>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="suggestions-grid" id="suggestions-grid">
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="highprotein usesfridge">
+          <div class="suggestion-card-thumb">🍗</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Garlic chicken rice bowl</div>
+              <span class="match-badge">92%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip good">High protein</span>
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Uses fridge</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 540 cal</span>
+              <span>💪 39g protein</span>
+              <span>⏱ 25 min</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="highprotein usesfridge">
+          <div class="suggestion-card-thumb">🍝</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Turkey pasta bake</div>
+              <span class="match-badge">88%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip good">High protein</span>
+              <span class="chip">Uses fridge</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 490 cal</span>
+              <span>💪 34g protein</span>
+              <span>⏱ 28 min</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="quick highprotein usesfridge">
+          <div class="suggestion-card-thumb">🌮</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Chicken quesadillas</div>
+              <span class="match-badge">84%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip good">High protein</span>
+              <span class="chip">Quick</span>
+              <span class="chip">Uses fridge</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 610 cal</span>
+              <span>💪 41g protein</span>
+              <span>⏱ 20 min</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="quick highprotein lowsugar usesfridge">
+          <div class="suggestion-card-thumb">🥗</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Corn and turkey skillet</div>
+              <span class="match-badge">81%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Quick</span>
+              <span class="chip">Uses fridge</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 470 cal</span>
+              <span>💪 36g protein</span>
+              <span>⏱ 18 min</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="lowcal lowsugar">
+          <div class="suggestion-card-thumb">🍲</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Chicken vegetable soup</div>
+              <span class="match-badge">78%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Under 500 cal</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 390 cal</span>
+              <span>💪 28g protein</span>
+              <span>⏱ 35 min</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="quick lowcal lowsugar usesfridge">
+          <div class="suggestion-card-thumb">🥘</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Green bean stir fry</div>
+              <span class="match-badge">75%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Quick</span>
+              <span class="chip">Under 500 cal</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 340 cal</span>
+              <span>💪 22g protein</span>
+              <span>⏱ 15 min</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="highprotein usesfridge">
+          <div class="suggestion-card-thumb">🍳</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Turkey rice scramble</div>
+              <span class="match-badge">73%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip good">High protein</span>
+              <span class="chip">Uses fridge</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 510 cal</span>
+              <span>💪 38g protein</span>
+              <span>⏱ 22 min</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="quick lowcal">
+          <div class="suggestion-card-thumb">🥙</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Chicken wrap with corn</div>
+              <span class="match-badge">70%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip">Quick</span>
+              <span class="chip">Under 500 cal</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 460 cal</span>
+              <span>💪 30g protein</span>
+              <span>⏱ 12 min</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="suggestion-card reveal" href="meal-detail.html" data-tags="lowsugar lowcal usesfridge">
+          <div class="suggestion-card-thumb">🍱</div>
+          <div class="suggestion-card-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-2);">
+              <div class="suggestion-card-title">Simple rice and greens bowl</div>
+              <span class="match-badge">67%</span>
+            </div>
+            <div class="suggestion-card-meta">
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Under 500 cal</span>
+              <span class="chip">Uses fridge</span>
+            </div>
+            <div class="suggestion-card-stats">
+              <span>🔥 380 cal</span>
+              <span>💪 18g protein</span>
+              <span>⏱ 20 min</span>
+            </div>
+          </div>
+        </a>
+
+      </div><!-- /suggestions-grid -->
+
+      <!-- Empty state (hidden by default, shown by JS when no results) -->
+      <div id="empty-state" style="display:none; text-align:center; padding:var(--space-16) var(--space-8); color:var(--color-text-muted);">
+        <div style="font-size:2.5rem; margin-bottom:var(--space-4);">🍽️</div>
+        <h3 style="color:var(--color-text); margin-bottom:var(--space-2);">No suggestions match that filter</h3>
+        <p style="max-width:36ch; margin:0 auto var(--space-6);">Try a different filter, or update your ingredients so Fork has more to work with.</p>
+        <div style="display:flex; gap:var(--space-3); justify-content:center; flex-wrap:wrap;">
+          <button class="btn" onclick="resetFilters()">Clear filter</button>
+          <a class="ghost-btn" href="my-ingredients.html">Update ingredients</a>
+        </div>
+      </div>
+
+    </div><!-- /app-content -->
+  </div><!-- /app-main -->
+</div><!-- /app-layout -->
+
+<div id="sidebar-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:99;" aria-hidden="true"></div>
+
+<script>
+  /* ── Theme ── */
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  const renderThemeIcon = () => {
+    themeToggle.innerHTML = theme === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>';
+    themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  renderThemeIcon();
+  themeToggle.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); renderThemeIcon(); });
+
+  /* ── Sidebar ── */
+  const sidebar = document.getElementById('app-sidebar');
+  const toggle  = document.getElementById('sidebar-toggle');
+  const overlay = document.getElementById('sidebar-overlay');
+  const openSidebar  = () => { sidebar.classList.add('open'); overlay.style.display = 'block'; toggle.setAttribute('aria-expanded','true'); };
+  const closeSidebar = () => { sidebar.classList.remove('open'); overlay.style.display = 'none'; toggle.setAttribute('aria-expanded','false'); };
+  toggle.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+  overlay.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+
+  /* ── Filters ── */
+  const chips = document.querySelectorAll('.filter-chip');
+  const grid  = document.getElementById('suggestions-grid');
+  const empty = document.getElementById('empty-state');
+  let active  = 'all';
+
+  function applyFilter(filter) {
+    active = filter;
+    chips.forEach(c => c.classList.toggle('active', c.dataset.filter === filter));
+    const cards = grid.querySelectorAll('.suggestion-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const tags = card.dataset.tags || '';
+      const show = filter === 'all' || tags.includes(filter);
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    empty.style.display = visible === 0 ? 'block' : 'none';
+    document.querySelector('.filter-topbar span').textContent = visible + ' result' + (visible !== 1 ? 's' : '');
+  }
+
+  function resetFilters() { applyFilter('all'); }
+  chips.forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
