@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fork — My Ingredients</title>
+  <meta name="description" content="Manage the ingredients in your kitchen so Fork can suggest meals you can actually make." />
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="app-sidebar" aria-label="App navigation">
+    <a class="sidebar-brand" href="index.html" aria-label="Fork home">
+      <svg width="28" height="32" viewBox="0 0 40 48" fill="none" aria-hidden="true">
+        <path d="M20 44V24M20 24L8 9M20 24V8M20 24L32 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Fork
+    </a>
+    <span class="sidebar-section">Main</span>
+    <a class="sidebar-link" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="sidebar-link" href="meal-suggestions.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+      Meal Suggestions
+    </a>
+    <a class="sidebar-link" href="saved-meals.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      Saved Meals
+    </a>
+    <span class="sidebar-section">Manage</span>
+    <a class="sidebar-link active" href="my-ingredients.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      My Ingredients
+    </a>
+    <a class="sidebar-link" href="nutrition-tracker.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Nutrition Tracker
+    </a>
+    <span class="sidebar-section">Account</span>
+    <a class="sidebar-link" href="profile-preferences.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Profile & Preferences
+    </a>
+    <a class="sidebar-link" href="about.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      About
+    </a>
+    <div class="sidebar-bottom">
+      <div class="sidebar-avatar" role="link" tabindex="0" onclick="location.href='profile-preferences.html'">
+        <div class="avatar-circle">L</div>
+        <div class="avatar-info">
+          <strong>laron236</strong>
+          <span>View profile</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="app-main">
+
+    <div class="app-topbar">
+      <div style="display:flex; align-items:center; gap:var(--space-3);">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar" aria-expanded="false" aria-controls="app-sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-left">
+          <h1>My Ingredients</h1>
+          <p>Keep your kitchen up to date so Fork suggests meals you can actually make.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <a class="btn" href="meal-suggestions.html">See meal suggestions</a>
+      </div>
+    </div>
+
+    <div class="app-content">
+
+      <!-- Stats -->
+      <div class="ingredients-stats reveal">
+        <div class="ingredients-stat">
+          <strong id="stat-total">24</strong>
+          <span>Total ingredients</span>
+        </div>
+        <div class="ingredients-stat">
+          <strong style="color:var(--color-success);" id="stat-fresh">19</strong>
+          <span>Fresh / available</span>
+        </div>
+        <div class="ingredients-stat">
+          <strong style="color:var(--color-warning);" id="stat-expiring">3</strong>
+          <span>Expiring soon</span>
+        </div>
+        <div class="ingredients-stat">
+          <strong style="color:var(--color-primary);" id="stat-meals">9</strong>
+          <span>Meals unlocked</span>
+        </div>
+      </div>
+
+      <!-- Add bar -->
+      <div class="detail-section-card reveal">
+        <div class="detail-section-card-header">
+          <span>Add an ingredient</span>
+        </div>
+        <div class="detail-section-card-body">
+          <div class="add-bar">
+            <input type="text" id="add-input" placeholder="e.g. broccoli, cheddar, olive oil…" aria-label="Ingredient name" />
+            <select id="add-category" aria-label="Category">
+              <option value="fridge">🧊 Fridge</option>
+              <option value="pantry">🥫 Pantry</option>
+              <option value="freezer">❄️ Freezer</option>
+              <option value="produce">🥦 Produce</option>
+              <option value="spices">🧂 Spices</option>
+              <option value="dairy">🧀 Dairy</option>
+            </select>
+            <button class="btn" id="add-btn" onclick="addIngredient()">Add</button>
+          </div>
+          <p id="add-feedback" style="margin-top:var(--space-3); font-size:var(--text-sm); color:var(--color-success); display:none;" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Category layout -->
+      <div class="ingredients-layout">
+
+        <!-- Left: category nav -->
+        <div class="category-nav reveal">
+          <div class="category-nav-header">Categories</div>
+          <ul class="category-nav-list" id="cat-nav">
+            <li class="category-nav-item"><a href="#fridge" class="active" data-cat="all">All <span class="count-badge" id="count-all">24</span></a></li>
+            <li class="category-nav-item"><a href="#fridge" data-cat="fridge">🧊 Fridge <span class="count-badge" id="count-fridge">7</span></a></li>
+            <li class="category-nav-item"><a href="#pantry" data-cat="pantry">🥫 Pantry <span class="count-badge" id="count-pantry">6</span></a></li>
+            <li class="category-nav-item"><a href="#freezer" data-cat="freezer">❄️ Freezer <span class="count-badge" id="count-freezer">3</span></a></li>
+            <li class="category-nav-item"><a href="#produce" data-cat="produce">🥦 Produce <span class="count-badge" id="count-produce">4</span></a></li>
+            <li class="category-nav-item"><a href="#spices" data-cat="spices">🧂 Spices <span class="count-badge" id="count-spices">2</span></a></li>
+            <li class="category-nav-item"><a href="#dairy" data-cat="dairy">🧀 Dairy <span class="count-badge" id="count-dairy">2</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Right: ingredient blocks -->
+        <div class="category-section" id="ingredient-blocks">
+
+          <!-- Fridge -->
+          <div class="category-block reveal" id="block-fridge" data-category="fridge">
+            <div class="category-block-header">
+              <div class="category-block-title"><span class="category-emoji">🧊</span> Fridge</div>
+              <span class="chip" style="font-size:var(--text-xs);" id="label-fridge">7 items</span>
+            </div>
+            <div class="ingredient-tag-grid" id="tags-fridge">
+              <span class="ingredient-tag fresh" data-name="Chicken breast" data-cat="fridge">Chicken breast <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove chicken breast">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Green beans" data-cat="fridge">Green beans <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove green beans">×</button></span>
+              <span class="ingredient-tag expiring" data-name="Eggs" data-cat="fridge">Eggs ⚠ <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove eggs">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Cheddar cheese" data-cat="fridge">Cheddar cheese <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove cheddar cheese">×</button></span>
+              <span class="ingredient-tag expiring" data-name="Milk" data-cat="fridge">Milk ⚠ <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove milk">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Butter" data-cat="fridge">Butter <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove butter">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Greek yogurt" data-cat="fridge">Greek yogurt <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove greek yogurt">×</button></span>
+            </div>
+          </div>
+
+          <!-- Pantry -->
+          <div class="category-block reveal" id="block-pantry" data-category="pantry">
+            <div class="category-block-header">
+              <div class="category-block-title"><span class="category-emoji">🥫</span> Pantry</div>
+              <span class="chip" style="font-size:var(--text-xs);" id="label-pantry">6 items</span>
+            </div>
+            <div class="ingredient-tag-grid" id="tags-pantry">
+              <span class="ingredient-tag fresh" data-name="White rice" data-cat="pantry">White rice <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove white rice">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Olive oil" data-cat="pantry">Olive oil <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove olive oil">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Garlic powder" data-cat="pantry">Garlic powder <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove garlic powder">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Canned corn" data-cat="pantry">Canned corn <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove canned corn">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Pasta" data-cat="pantry">Pasta <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove pasta">×</button></span>
+              <span class="ingredient-tag expiring" data-name="Breadcrumbs" data-cat="pantry">Breadcrumbs ⚠ <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove breadcrumbs">×</button></span>
+            </div>
+          </div>
+
+          <!-- Freezer -->
+          <div class="category-block reveal" id="block-freezer" data-category="freezer">
+            <div class="category-block-header">
+              <div class="category-block-title"><span class="category-emoji">❄️</span> Freezer</div>
+              <span class="chip" style="font-size:var(--text-xs);" id="label-freezer">3 items</span>
+            </div>
+            <div class="ingredient-tag-grid" id="tags-freezer">
+              <span class="ingredient-tag fresh" data-name="Ground turkey" data-cat="freezer">Ground turkey <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove ground turkey">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Frozen corn" data-cat="freezer">Frozen corn <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove frozen corn">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Frozen peas" data-cat="freezer">Frozen peas <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove frozen peas">×</button></span>
+            </div>
+          </div>
+
+          <!-- Produce -->
+          <div class="category-block reveal" id="block-produce" data-category="produce">
+            <div class="category-block-header">
+              <div class="category-block-title"><span class="category-emoji">🥦</span> Produce</div>
+              <span class="chip" style="font-size:var(--text-xs);" id="label-produce">4 items</span>
+            </div>
+            <div class="ingredient-tag-grid" id="tags-produce">
+              <span class="ingredient-tag fresh" data-name="Garlic" data-cat="produce">Garlic <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove garlic">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Yellow onion" data-cat="produce">Yellow onion <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove yellow onion">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Broccoli" data-cat="produce">Broccoli <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove broccoli">×</button></span>
+              <span class="ingredient-tag expiring" data-name="Bell pepper" data-cat="produce">Bell pepper ⚠ <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove bell pepper">×</button></span>
+            </div>
+          </div>
+
+          <!-- Spices -->
+          <div class="category-block reveal" id="block-spices" data-category="spices">
+            <div class="category-block-header">
+              <div class="category-block-title"><span class="category-emoji">🧂</span> Spices</div>
+              <span class="chip" style="font-size:var(--text-xs);" id="label-spices">2 items</span>
+            </div>
+            <div class="ingredient-tag-grid" id="tags-spices">
+              <span class="ingredient-tag fresh" data-name="Salt" data-cat="spices">Salt <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove salt">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Black pepper" data-cat="spices">Black pepper <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove black pepper">×</button></span>
+            </div>
+          </div>
+
+          <!-- Dairy -->
+          <div class="category-block reveal" id="block-dairy" data-category="dairy">
+            <div class="category-block-header">
+              <div class="category-block-title"><span class="category-emoji">🧀</span> Dairy</div>
+              <span class="chip" style="font-size:var(--text-xs);" id="label-dairy">2 items</span>
+            </div>
+            <div class="ingredient-tag-grid" id="tags-dairy">
+              <span class="ingredient-tag fresh" data-name="Parmesan" data-cat="dairy">Parmesan <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove parmesan">×</button></span>
+              <span class="ingredient-tag fresh" data-name="Sour cream" data-cat="dairy">Sour cream <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove sour cream">×</button></span>
+            </div>
+          </div>
+
+          <!-- Empty state (shown when a filtered category has nothing) -->
+          <div id="empty-ingredients" style="display:none; text-align:center; padding:var(--space-16) var(--space-8); color:var(--color-text-muted);">
+            <div style="font-size:2.5rem; margin-bottom:var(--space-4);">🛒</div>
+            <h3 style="color:var(--color-text); margin-bottom:var(--space-2);">No ingredients in this category</h3>
+            <p style="max-width:34ch; margin:0 auto var(--space-6);">Add your first ingredient above and assign it to this category.</p>
+            <button class="btn" onclick="document.getElementById('add-input').focus()">Add ingredient</button>
+          </div>
+
+        </div><!-- /ingredient-blocks -->
+      </div><!-- /ingredients-layout -->
+
+      <!-- Tip banner -->
+      <div class="inline-alert reveal" style="padding:var(--space-4) var(--space-5); border-radius:var(--radius-lg);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>The more ingredients you add, the better Fork can match meals to what you actually have. Try to update after each grocery run. <a href="meal-suggestions.html" style="color:var(--color-secondary); font-weight:700;">See your current suggestions →</a></span>
+      </div>
+
+    </div><!-- /app-content -->
+  </div><!-- /app-main -->
+</div><!-- /app-layout -->
+
+<div id="sidebar-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:99;" aria-hidden="true"></div>
+
+<script>
+  /* ── Theme ── */
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  const renderThemeIcon = () => {
+    themeToggle.innerHTML = theme === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>';
+    themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  renderThemeIcon();
+  themeToggle.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); renderThemeIcon(); });
+
+  /* ── Sidebar ── */
+  const sidebar  = document.getElementById('app-sidebar');
+  const toggle   = document.getElementById('sidebar-toggle');
+  const overlay  = document.getElementById('sidebar-overlay');
+  const openSidebar  = () => { sidebar.classList.add('open'); overlay.style.display = 'block'; toggle.setAttribute('aria-expanded','true'); };
+  const closeSidebar = () => { sidebar.classList.remove('open'); overlay.style.display = 'none'; toggle.setAttribute('aria-expanded','false'); };
+  toggle.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+  overlay.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+
+  /* ── Category filter ── */
+  const catNav   = document.getElementById('cat-nav');
+  const blocks   = document.querySelectorAll('.category-block');
+  const emptyEl  = document.getElementById('empty-ingredients');
+  let activecat  = 'all';
+
+  catNav.addEventListener('click', e => {
+    const link = e.target.closest('[data-cat]');
+    if (!link) return;
+    e.preventDefault();
+    activecat = link.dataset.cat;
+    catNav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.cat === activecat));
+    let visible = 0;
+    blocks.forEach(b => {
+      const show = activecat === 'all' || b.dataset.category === activecat;
+      b.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    emptyEl.style.display = visible === 0 ? 'block' : 'none';
+  });
+
+  /* ── Remove tag ── */
+  function removeTag(btn) {
+    const tag = btn.closest('.ingredient-tag');
+    const cat  = tag.dataset.cat;
+    const isExpiring = tag.classList.contains('expiring');
+    tag.remove();
+    updateCounts();
+    if (isExpiring) {
+      const s = parseInt(document.getElementById('stat-expiring').textContent, 10);
+      document.getElementById('stat-expiring').textContent = Math.max(0, s - 1);
+    }
+  }
+
+  /* ── Update counts ── */
+  function updateCounts() {
+    const cats = ['fridge','pantry','freezer','produce','spices','dairy'];
+    let total = 0;
+    cats.forEach(cat => {
+      const count = document.getElementById('tags-' + cat).querySelectorAll('.ingredient-tag').length;
+      document.getElementById('count-' + cat).textContent = count;
+      document.getElementById('label-' + cat).textContent = count + ' item' + (count !== 1 ? 's' : '');
+      total += count;
+    });
+    document.getElementById('count-all').textContent = total;
+    document.getElementById('stat-total').textContent = total;
+    const fresh = document.querySelectorAll('.ingredient-tag.fresh').length;
+    document.getElementById('stat-fresh').textContent = fresh;
+  }
+
+  /* ── Add ingredient ── */
+  function addIngredient() {
+    const input = document.getElementById('add-input');
+    const catSel = document.getElementById('add-category');
+    const name = input.value.trim();
+    if (!name) { input.focus(); return; }
+    const cat = catSel.value;
+
+    const tag = document.createElement('span');
+    tag.className = 'ingredient-tag fresh';
+    tag.dataset.name = name;
+    tag.dataset.cat  = cat;
+    tag.innerHTML = `${name} <button class="tag-remove" onclick="removeTag(this)" aria-label="Remove ${name}">×</button>`;
+
+    document.getElementById('tags-' + cat).appendChild(tag);
+    input.value = '';
+    input.focus();
+    updateCounts();
+
+    const fb = document.getElementById('add-feedback');
+    fb.textContent = `"${name}" added to ${catSel.options[catSel.selectedIndex].text.replace(/[^\w\s]/gi,'').trim()}.`;
+    fb.style.display = 'block';
+    setTimeout(() => { fb.style.display = 'none'; }, 2800);
+
+    // show the block if it was filtered out
+    const block = document.getElementById('block-' + cat);
+    if (activecat !== 'all' && activecat !== cat) {
+      catNav.querySelector('[data-cat="all"]').click();
+    }
+    block.style.display = '';
+    document.getElementById('empty-ingredients').style.display = 'none';
+  }
+
+  /* Enter key to add */
+  document.getElementById('add-input').addEventListener('keydown', e => { if (e.key === 'Enter') addIngredient(); });
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
