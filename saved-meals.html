@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fork — Saved Meals</title>
+  <meta name="description" content="Browse and manage your saved meals. Filter by collection, search by name, and log meals directly." />
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="app-sidebar" aria-label="App navigation">
+    <a class="sidebar-brand" href="index.html" aria-label="Fork home">
+      <svg width="28" height="32" viewBox="0 0 40 48" fill="none" aria-hidden="true">
+        <path d="M20 44V24M20 24L8 9M20 24V8M20 24L32 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Fork
+    </a>
+    <span class="sidebar-section">Main</span>
+    <a class="sidebar-link" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="sidebar-link" href="meal-suggestions.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+      Meal Suggestions
+    </a>
+    <a class="sidebar-link active" href="saved-meals.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      Saved Meals
+    </a>
+    <span class="sidebar-section">Manage</span>
+    <a class="sidebar-link" href="my-ingredients.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      My Ingredients
+    </a>
+    <a class="sidebar-link" href="nutrition-tracker.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Nutrition Tracker
+    </a>
+    <span class="sidebar-section">Account</span>
+    <a class="sidebar-link" href="profile-preferences.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Profile & Preferences
+    </a>
+    <a class="sidebar-link" href="about.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      About
+    </a>
+    <div class="sidebar-bottom">
+      <div class="sidebar-avatar" role="link" tabindex="0" onclick="location.href='profile-preferences.html'">
+        <div class="avatar-circle">L</div>
+        <div class="avatar-info">
+          <strong>laron236</strong>
+          <span>View profile</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="app-main">
+
+    <div class="app-topbar">
+      <div style="display:flex; align-items:center; gap:var(--space-3);">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar" aria-expanded="false" aria-controls="app-sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-left">
+          <h1>Saved Meals</h1>
+          <p>Your personal recipe collection.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <a class="btn" href="meal-suggestions.html">Find new meals</a>
+      </div>
+    </div>
+
+    <div class="app-content">
+
+      <!-- Stats strip -->
+      <div class="saved-stats-strip reveal">
+        <div class="saved-stat-item">
+          <strong id="stat-saved">8</strong>
+          <span>Saved meals</span>
+        </div>
+        <div class="saved-stats-divider"></div>
+        <div class="saved-stat-item">
+          <strong style="color:var(--color-secondary);">4</strong>
+          <span>High protein</span>
+        </div>
+        <div class="saved-stats-divider"></div>
+        <div class="saved-stat-item">
+          <strong style="color:var(--color-success);">5</strong>
+          <span>Under 500 cal</span>
+        </div>
+        <div class="saved-stats-divider"></div>
+        <div class="saved-stat-item">
+          <strong style="color:var(--color-warning);">3</strong>
+          <span>Quick meals</span>
+        </div>
+        <div class="saved-stats-divider"></div>
+        <div class="saved-stat-item">
+          <strong style="color:var(--color-primary);" id="stat-avg-cal">493</strong>
+          <span>Avg calories</span>
+        </div>
+      </div>
+
+      <!-- Collection tabs -->
+      <div class="collection-tabs reveal" role="tablist" aria-label="Meal collections" id="collection-tabs">
+        <button class="collection-tab active" role="tab" data-col="all" aria-selected="true">
+          All <span class="tab-count" id="tab-count-all">8</span>
+        </button>
+        <button class="collection-tab" role="tab" data-col="weeknight" aria-selected="false">
+          🌙 Weeknight <span class="tab-count" id="tab-count-weeknight">3</span>
+        </button>
+        <button class="collection-tab" role="tab" data-col="highprotein" aria-selected="false">
+          💪 High protein <span class="tab-count" id="tab-count-highprotein">4</span>
+        </button>
+        <button class="collection-tab" role="tab" data-col="quick" aria-selected="false">
+          ⚡ Quick <span class="tab-count" id="tab-count-quick">3</span>
+        </button>
+        <button class="collection-tab" role="tab" data-col="lowcal" aria-selected="false">
+          🥗 Low cal <span class="tab-count" id="tab-count-lowcal">3</span>
+        </button>
+      </div>
+
+      <!-- Search + sort toolbar -->
+      <div class="saved-toolbar reveal">
+        <div class="saved-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input class="saved-search" type="search" id="saved-search" placeholder="Search saved meals…" aria-label="Search saved meals" />
+        </div>
+        <div style="display:flex; gap:var(--space-3); align-items:center; flex-shrink:0;">
+          <select class="saved-sort" id="saved-sort" aria-label="Sort meals">
+            <option value="saved">Recently saved</option>
+            <option value="cal-asc">Calories: low → high</option>
+            <option value="cal-desc">Calories: high → low</option>
+            <option value="time">Quickest first</option>
+            <option value="az">A → Z</option>
+          </select>
+          <span style="font-size:var(--text-sm); color:var(--color-text-muted); white-space:nowrap;" id="result-count">8 meals</span>
+        </div>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="saved-grid" id="saved-grid">
+
+        <div class="saved-card reveal" data-name="Garlic chicken rice bowl" data-col="weeknight highprotein" data-cal="540" data-time="25">
+          <div class="saved-card-thumb">
+            🍗
+            <button class="saved-card-unsave" onclick="unsaveCard(this)" aria-label="Unsave garlic chicken rice bowl">♥</button>
+          </div>
+          <div class="saved-card-body">
+            <div class="saved-card-title">Garlic chicken rice bowl</div>
+            <div class="saved-card-meta">
+              <span class="chip good">High protein</span>
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Weeknight</span>
+            </div>
+            <div class="saved-card-stats">
+              <span>🔥 540 cal</span>
+              <span>💪 39g protein</span>
+              <span>⏱ 25 min</span>
+            </div>
+          </div>
+          <div class="saved-card-actions">
+            <a class="btn" href="meal-detail.html" style="font-size:var(--text-xs);">View recipe</a>
+            <button class="ghost-btn" onclick="logFromCard(this,'Garlic chicken rice bowl',540)" style="font-size:var(--text-xs);">Log meal</button>
+          </div>
+        </div>
+
+        <div class="saved-card reveal" data-name="Turkey pasta bake" data-col="weeknight highprotein" data-cal="490" data-time="28">
+          <div class="saved-card-thumb">
+            🍝
+            <button class="saved-card-unsave" onclick="unsaveCard(this)" aria-label="Unsave turkey pasta bake">♥</button>
+          </div>
+          <div class="saved-card-body">
+            <div class="saved-card-title">Turkey pasta bake</div>
+            <div class="saved-card-meta">
+              <span class="chip good">High protein</span>
+              <span class="chip">Weeknight</span>
+            </div>
+            <div class="saved-card-stats">
+              <span>🔥 490 cal</span>
+              <span>💪 34g protein</span>
+              <span>⏱ 28 min</span>
+            </div>
+          </div>
+          <div class="saved-card-actions">
+            <a class="btn" href="meal-detail.html" style="font-size:var(--text-xs);">View recipe</a>
+            <button class="ghost-btn" onclick="logFromCard(this,'Turkey pasta bake',490)" style="font-size:var(--text-xs);">Log meal</button>
+          </div>
+        </div>
+
+        <div class="saved-card reveal" data-name="Chicken quesadillas" data-col="quick highprotein" data-cal="610" data-time="20">
+          <div class="saved-card-thumb">
+            🌮
+            <button class="saved-card-unsave" onclick="unsaveCard(this)" aria-label="Unsave chicken quesadillas">♥</button>
+          </div>
+          <div class="saved-card-body">
+            <div class="saved-card-title">Chicken quesadillas</div>
+            <div class="saved-card-meta">
+              <span class="chip good">High protein</span>
+              <span class="chip">Quick</span>
+            </div>
+            <div class="saved-card-stats">
+              <span>🔥 610 cal</span>
+              <span>💪 41g protein</span>
+              <span>⏱ 20 min</span>
+            </div>
+          </div>
+          <div class="saved-card-actions">
+            <a class="btn" href="meal-detail.html" style="font-size:var(--text-xs);">View recipe</a>
+            <button class="ghost-btn" onclick="logFromCard(this,'Chicken quesadillas',610)" style="font-size:var(--text-xs);">Log meal</button>
+          </div>
+        </div>
+
+        <div class="saved-card reveal" data-name="Corn and turkey skillet" data-col="quick lowcal" data-cal="470" data-time="18">
+          <div class="saved-card-thumb">
+            🥘
+            <button class="saved-card-unsave" onclick="unsaveCard(this)" aria-label="Unsave corn and turkey skillet">♥</button>
+          </div>
+          <div class="saved-card-body">
+            <div class="saved-card-title">Corn and turkey skillet</div>
+            <div class="saved-card-meta">
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Quick</span>
+            </div>
+            <div class="saved-card-stats">
+              <span>🔥 470 cal</span>
+              <span>💪 36g protein</span>
+              <span>⏱ 18 min</span>
+            </div>
+          </div>
+          <div class="saved-card-actions">
+            <a class="btn" href="meal-detail.html" style="font-size:var(--text-xs);">View recipe</a>
+            <button class="ghost-btn" onclick="logFromCard(this,'Corn and turkey skillet',470)" style="font-size:var(--text-xs);">Log meal</button>
+          </div>
+        </div>
+
+        <div class="saved-card reveal" data-name="Chicken vegetable soup" data-col="lowcal weeknight" data-cal="390" data-time="35">
+          <div class="saved-card-thumb">
+            🍲
+            <button class="saved-card-unsave" onclick="unsaveCard(this)" aria-label="Unsave chicken vegetable soup">♥</button>
+          </div>
+          <div class="saved-card-body">
+            <div class="saved-card-title">Chicken vegetable soup</div>
+            <div class="saved-card-meta">
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Under 500 cal</span>
+            </div>
+            <div class="saved-card-stats">
+              <span>🔥 390 cal</span>
+              <span>💪 28g protein</span>
+              <span>⏱ 35 min</span>
+            </div>
+          </div>
+          <div class="saved-card-actions">
+            <a class="btn" href="meal-detail.html" style="font-size:var(--text-xs);">View recipe</a>
+            <button class="ghost-btn" onclick="logFromCard(this,'Chicken vegetable soup',390)" style="font-size:var(--text-xs);">Log meal</button>
+          </div>
+        </div>
+
+        <div class="saved-card reveal" data-name="Green bean stir fry" data-col="quick lowcal" data-cal="340" data-time="15">
+          <div class="saved-card-thumb">
+            🥦
+            <button class="saved-card-unsave" onclick="unsaveCard(this)" aria-label="Unsave green bean stir fry">♥</button>
+          </div>
+          <div class="saved-card-body">
+            <div class="saved-card-title">Green bean stir fry</div>
+            <div class="saved-card-meta">
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Quick</span>
+              <span class="chip">Under 500 cal</span>
+            </div>
+            <div class="saved-card-stats">
+              <span>🔥 340 cal</span>
+              <span>💪 22g protein</span>
+              <span>⏱ 15 min</span>
+            </div>
+          </div>
+          <div class="saved-card-actions">
+            <a class="btn" href="meal-detail.html" style="font-size:var(--text-xs);">View recipe</a>
+            <button class="ghost-btn" onclick="logFromCard(this,'Green bean stir fry',340)" style="font-size:var(--text-xs);">Log meal</button>
+          </div>
+        </div>
+
+        <div class="saved-card reveal" data-name="Turkey rice scramble" data-col="highprotein" data-cal="510" data-time="22">
+          <div class="saved-card-thumb">
+            🍳
+            <button class="saved-card-unsave" onclick="unsaveCard(this)" aria-label="Unsave turkey rice scramble">♥</button>
+          </div>
+          <div class="saved-card-body">
+            <div class="saved-card-title">Turkey rice scramble</div>
+            <div class="saved-card-meta">
+              <span class="chip good">High protein</span>
+            </div>
+            <div class="saved-card-stats">
+              <span>🔥 510 cal</span>
+              <span>💪 38g protein</span>
+              <span>⏱ 22 min</span>
+            </div>
+          </div>
+          <div class="saved-card-actions">
+            <a class="btn" href="meal-detail.html" style="font-size:var(--text-xs);">View recipe</a>
+            <button class="ghost-btn" onclick="logFromCard(this,'Turkey rice scramble',510)" style="font-size:var(--text-xs);">Log meal</button>
+          </div>
+        </div>
+
+        <div class="saved-card reveal" data-name="Simple rice and greens bowl" data-col="lowcal" data-cal="380" data-time="20">
+          <div class="saved-card-thumb">
+            🍱
+            <button class="saved-card-unsave" onclick="unsaveCard(this)" aria-label="Unsave simple rice and greens bowl">♥</button>
+          </div>
+          <div class="saved-card-body">
+            <div class="saved-card-title">Simple rice and greens bowl</div>
+            <div class="saved-card-meta">
+              <span class="chip good">Low sugar</span>
+              <span class="chip">Under 500 cal</span>
+            </div>
+            <div class="saved-card-stats">
+              <span>🔥 380 cal</span>
+              <span>💪 18g protein</span>
+              <span>⏱ 20 min</span>
+            </div>
+          </div>
+          <div class="saved-card-actions">
+            <a class="btn" href="meal-detail.html" style="font-size:var(--text-xs);">View recipe</a>
+            <button class="ghost-btn" onclick="logFromCard(this,'Simple rice and greens bowl',380)" style="font-size:var(--text-xs);">Log meal</button>
+          </div>
+        </div>
+
+      </div><!-- /saved-grid -->
+
+      <!-- Empty state -->
+      <div id="saved-empty" style="display:none; text-align:center; padding:var(--space-16) var(--space-8); color:var(--color-text-muted);">
+        <div style="font-size:2.5rem; margin-bottom:var(--space-4);">🔖</div>
+        <h3 style="color:var(--color-text); margin-bottom:var(--space-2);" id="empty-title">No saved meals here</h3>
+        <p style="max-width:34ch; margin:0 auto var(--space-6);" id="empty-sub">Save meals from suggestions to build your personal collection.</p>
+        <a class="btn" href="meal-suggestions.html">Browse suggestions</a>
+      </div>
+
+      <!-- Log toast -->
+      <div id="log-toast" role="status" aria-live="polite" style="
+        position:fixed; bottom:var(--space-6); right:var(--space-6);
+        background:var(--color-surface); border:1px solid var(--color-border);
+        border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+        padding:var(--space-4) var(--space-5); font-size:var(--text-sm);
+        display:none; align-items:center; gap:var(--space-3);
+        max-width:320px; z-index:200;
+        animation: slideUp 0.3s cubic-bezier(0.16,1,0.3,1);
+      ">
+        <span style="font-size:1.2rem;">✓</span>
+        <span id="log-toast-text"></span>
+        <a href="nutrition-tracker.html" style="color:var(--color-secondary); font-weight:700; white-space:nowrap; text-decoration:none;">View log →</a>
+      </div>
+
+    </div><!-- /app-content -->
+  </div><!-- /app-main -->
+</div><!-- /app-layout -->
+
+<div id="sidebar-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:99;" aria-hidden="true"></div>
+
+<style>
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+</style>
+
+<script>
+  /* ── Theme ── */
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  const renderThemeIcon = () => {
+    themeToggle.innerHTML = theme === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>';
+    themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  renderThemeIcon();
+  themeToggle.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); renderThemeIcon(); });
+
+  /* ── Sidebar ── */
+  const sidebar  = document.getElementById('app-sidebar');
+  const toggle   = document.getElementById('sidebar-toggle');
+  const overlay  = document.getElementById('sidebar-overlay');
+  const openSidebar  = () => { sidebar.classList.add('open'); overlay.style.display = 'block'; toggle.setAttribute('aria-expanded','true'); };
+  const closeSidebar = () => { sidebar.classList.remove('open'); overlay.style.display = 'none'; toggle.setAttribute('aria-expanded','false'); };
+  toggle.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+  overlay.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+
+  /* ── Filter & search state ── */
+  let activeCol   = 'all';
+  let searchQuery = '';
+  let sortOrder   = 'saved';
+
+  const grid      = document.getElementById('saved-grid');
+  const emptyEl   = document.getElementById('saved-empty');
+  const countEl   = document.getElementById('result-count');
+  const statSaved = document.getElementById('stat-saved');
+  const statAvg   = document.getElementById('stat-avg-cal');
+
+  function allCards() {
+    return Array.from(grid.querySelectorAll('.saved-card'));
+  }
+
+  function applyFilters() {
+    let cards = allCards();
+
+    // collection filter
+    cards.forEach(c => {
+      const col  = c.dataset.col || '';
+      const name = c.dataset.name.toLowerCase();
+      const colMatch  = activeCol === 'all' || col.includes(activeCol);
+      const nameMatch = name.includes(searchQuery);
+      c.style.display = (colMatch && nameMatch) ? '' : 'none';
+    });
+
+    // sort visible cards
+    const visible = cards.filter(c => c.style.display !== 'none');
+    visible.sort((a, b) => {
+      if (sortOrder === 'cal-asc')  return parseInt(a.dataset.cal) - parseInt(b.dataset.cal);
+      if (sortOrder === 'cal-desc') return parseInt(b.dataset.cal) - parseInt(a.dataset.cal);
+      if (sortOrder === 'time')     return parseInt(a.dataset.time) - parseInt(b.dataset.time);
+      if (sortOrder === 'az')       return a.dataset.name.localeCompare(b.dataset.name);
+      return 0;
+    });
+    visible.forEach(c => grid.appendChild(c));
+
+    // update counts
+    const v = visible.length;
+    countEl.textContent = v + ' meal' + (v !== 1 ? 's' : '');
+    emptyEl.style.display = v === 0 ? 'block' : 'none';
+    if (v === 0 && searchQuery) {
+      document.getElementById('empty-title').textContent = 'No results for "' + searchQuery + '"';
+      document.getElementById('empty-sub').textContent   = 'Try a different search or clear your filter.';
+    } else {
+      document.getElementById('empty-title').textContent = 'No saved meals here';
+      document.getElementById('empty-sub').textContent   = 'Save meals from suggestions to build your collection.';
+    }
+
+    updateStats();
+  }
+
+  /* ── Collection tabs ── */
+  document.getElementById('collection-tabs').addEventListener('click', e => {
+    const tab = e.target.closest('[data-col]');
+    if (!tab) return;
+    activeCol = tab.dataset.col;
+    document.querySelectorAll('.collection-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.col === activeCol);
+      t.setAttribute('aria-selected', t.dataset.col === activeCol);
+    });
+    applyFilters();
+  });
+
+  /* ── Search ── */
+  document.getElementById('saved-search').addEventListener('input', e => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    applyFilters();
+  });
+
+  /* ── Sort ── */
+  document.getElementById('saved-sort').addEventListener('change', e => {
+    sortOrder = e.target.value;
+    applyFilters();
+  });
+
+  /* ── Unsave card ── */
+  function unsaveCard(btn) {
+    const card = btn.closest('.saved-card');
+    card.style.transition = 'opacity 0.25s, transform 0.25s';
+    card.style.opacity = '0';
+    card.style.transform = 'scale(0.95)';
+    setTimeout(() => { card.remove(); applyFilters(); }, 260);
+  }
+
+  /* ── Update stats ── */
+  function updateStats() {
+    const visible = allCards().filter(c => c.style.display !== 'none');
+    const total   = allCards().length;
+    statSaved.textContent = total;
+    document.getElementById('tab-count-all').textContent = total;
+
+    ['weeknight','highprotein','quick','lowcal'].forEach(col => {
+      const n = allCards().filter(c => (c.dataset.col || '').includes(col)).length;
+      const el = document.getElementById('tab-count-' + col);
+      if (el) el.textContent = n;
+    });
+
+    const cals  = allCards().map(c => parseInt(c.dataset.cal));
+    const avg   = cals.length ? Math.round(cals.reduce((a,b) => a+b, 0) / cals.length) : 0;
+    statAvg.textContent = avg.toLocaleString();
+  }
+
+  /* ── Log from card ── */
+  let toastTimer;
+  function logFromCard(btn, name, cal) {
+    btn.textContent = 'Logged ✓';
+    btn.disabled = true;
+
+    const toast = document.getElementById('log-toast');
+    document.getElementById('log-toast-text').textContent = name + ' logged — ' + cal + ' cal.';
+    toast.style.display = 'flex';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 4000);
+  }
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
